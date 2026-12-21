@@ -2,9 +2,7 @@
 #include <stdio.h>
 #include <time.h>
 
-/* rdtsc_now() and monotonic_ns() as you wrote them */
-
-/* 1. TSC frequency (≈ nominal clock) */
+//TSC frequency (≈ nominal clock) 
 static double tsc_ghz(void) {
     uint64_t t0 = monotonic_ns(), c0 = rdtsc_now();
     while (monotonic_ns() - t0 < 200000000ULL) ;   /* 200 ms */
@@ -12,7 +10,7 @@ static double tsc_ghz(void) {
     return (double)(c1 - c0) / (double)(t1 - t0);
 }
 
-/* 2. Effective clock: one dependent add per cycle */
+//Effective clock: one dependent add per cycle 
 static double effective_ghz(uint64_t iters) {
     uint64_t x = 0;
     uint64_t t0 = monotonic_ns();
@@ -22,7 +20,7 @@ static double effective_ghz(uint64_t iters) {
     return (double)iters / (double)(t1 - t0);
 }
 
-/* 3. Stall detection: biggest gap in a tight rdtsc loop */
+//Stall detection: biggest gap in a tight rdtsc loop 
 static void gaps(double ghz, uint64_t ms) {
     uint64_t end = rdtsc_now() + (uint64_t)(ms * 1e6 * ghz);
     uint64_t prev = rdtsc_now(), worst = 0, stalls = 0;
